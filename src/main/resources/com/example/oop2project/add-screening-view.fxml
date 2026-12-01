@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="CENTER" prefHeight="548.0" prefWidth="678.0" spacing="20.0" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+
+   <padding>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="10.0" />
+   </padding>
+
+   <BorderPane prefHeight="458.0" prefWidth="638.0">
+
+      <top>
+         <VBox alignment="TOP_CENTER" prefHeight="63.0" prefWidth="638.0">
+            <children>
+               <Label styleClass="title-label" text="Add Screening" />
+            </children>
+         </VBox>
+      </top>
+
+      <center>
+         <VBox alignment="CENTER" spacing="18.0">
+            <children>
+               <HBox alignment="CENTER" prefHeight="160.0" prefWidth="638.0" spacing="50.0">
+                  <children>
+                     <VBox alignment="TOP_CENTER" prefHeight="160.0" prefWidth="186.0" spacing="50.0">
+                        <children>
+                           <Label text="Date" />
+                           <DatePicker />
+                        </children>
+                     </VBox>
+                     <VBox alignment="TOP_CENTER" prefHeight="160.0" prefWidth="214.0" spacing="10.0">
+                        <children>
+                           <Label text="Screening Times" />
+                           <ListView fx:id="screeningTimesListView" prefHeight="150.0" prefWidth="300.0" />
+                        </children>
+                     </VBox>
+                  </children>
+                  <padding>
+                     <Insets left="20.0" />
+                  </padding>
+               </HBox>
+               <HBox alignment="CENTER" prefHeight="160.0" prefWidth="638.0" spacing="50.0">
+                  <children>
+                     <VBox alignment="TOP_CENTER" prefHeight="160.0" prefWidth="203.0" spacing="10.0">
+                        <children>
+                           <Label text="Movies" />
+                           <ListView fx:id="moviesListView" prefHeight="100.0" prefWidth="262.0" />
+                        </children>
+                     </VBox>
+                     <VBox alignment="TOP_CENTER" prefHeight="160.0" prefWidth="192.0" spacing="10.0">
+                        <children>
+                           <Label text="Room" />
+                           <ListView prefHeight="100.0" prefWidth="240.0" />
+                        </children>
+                     </VBox>
+                  </children>
+                  <padding>
+                     <Insets right="15.0" />
+                  </padding>
+               </HBox>
+            </children>
+         </VBox>
+      </center>
+
+      <bottom>
+         <VBox alignment="BOTTOM_CENTER" prefHeight="70.0">
+            <children>
+               <HBox alignment="CENTER" spacing="40.0">
+                  <children>
+                     <Button fx:id="saveButton" mnemonicParsing="false" text="Add" />
+
+                     <Button fx:id="backButton" mnemonicParsing="false" text="Back" />
+                  </children>
+               </HBox>
+            </children>
+         </VBox>
+      </bottom>
+
+   </BorderPane>
+</VBox>

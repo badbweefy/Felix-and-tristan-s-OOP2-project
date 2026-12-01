@@ -4,13 +4,13 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox alignment="CENTER" prefHeight="400.0" prefWidth="535.0" spacing="20.0" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+<VBox alignment="CENTER" prefHeight="495.0" prefWidth="535.0" spacing="20.0" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
 
    <padding>
       <Insets bottom="10.0" left="20.0" right="20.0" top="20.0" />
    </padding>
 
-   <BorderPane prefHeight="379.0" prefWidth="495.0">
+   <BorderPane prefHeight="457.0" prefWidth="495.0">
 
       <top>
          <VBox alignment="CENTER" prefHeight="80.0" spacing="15.0">
@@ -26,17 +26,17 @@
       </top>
 
       <center>
-         <VBox alignment="CENTER" spacing="15.0">
+         <VBox alignment="CENTER" prefHeight="293.0" prefWidth="495.0" spacing="15.0">
             <children>
-               <HBox alignment="CENTER" prefHeight="234.0" prefWidth="495.0" spacing="15.0">
+               <HBox alignment="CENTER" prefHeight="324.0" prefWidth="495.0" spacing="30.0">
                   <children>
                      <ListView fx:id="screeningsListView" prefHeight="175.0" prefWidth="250.0" />
                      <VBox alignment="CENTER" prefHeight="213.0" prefWidth="104.0" spacing="15.0">
                         <children>
-                           <Label text="Edit/Add" />
                            <Button fx:id="moviesButton" mnemonicParsing="false" text="Movies" />
                            <Button mnemonicParsing="false" text="Rooms" />
-                           <Button mnemonicParsing="false" text="Screenings" />
+                           <Button mnemonicParsing="false" prefHeight="50.0" prefWidth="94.0" text="Add Screening" textAlignment="CENTER" textOverrun="CLIP" wrapText="true" />
+                           <Button mnemonicParsing="false" prefHeight="50.0" prefWidth="93.0" text="Edit Screening" textAlignment="CENTER" wrapText="true" />
                         </children>
                         <HBox.margin>
                            <Insets bottom="15.0" />
@@ -47,17 +47,23 @@
             </children>
          </VBox>
       </center>
-
       <bottom>
-         <VBox alignment="CENTER" prefHeight="50.0" prefWidth="495.0" spacing="15.0">
+         <HBox alignment="CENTER" prefHeight="82.0" prefWidth="495.0" spacing="30.0" BorderPane.alignment="CENTER">
             <children>
+               <Button mnemonicParsing="false" prefHeight="50.0" prefWidth="95.0" text="Delete Screening" textAlignment="CENTER" wrapText="true">
+                  <HBox.margin>
+                     <Insets right="30.0" top="5.0" />
+                  </HBox.margin></Button>
 
-               <Button fx:id="backButton" mnemonicParsing="false" text="Back" />
+                     <Button fx:id="backButton" mnemonicParsing="false" text="Back">
+                  <HBox.margin>
+                     <Insets right="5.0" top="5.0" />
+                  </HBox.margin></Button>
             </children>
             <BorderPane.margin>
-               <Insets top="6.0" />
+               <Insets right="10.0" />
             </BorderPane.margin>
-         </VBox>
+         </HBox>
       </bottom>
 
    </BorderPane>

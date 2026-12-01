@@ -7,13 +7,13 @@
 <VBox alignment="CENTER" prefHeight="548.0" prefWidth="678.0" spacing="20.0" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
 
    <padding>
-      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+      <Insets bottom="20.0" left="20.0" right="20.0" top="10.0" />
    </padding>
 
    <BorderPane prefHeight="458.0" prefWidth="638.0">
 
       <top>
-         <VBox alignment="TOP_CENTER" prefHeight="53.0" prefWidth="638.0">
+         <VBox alignment="TOP_CENTER" prefHeight="63.0" prefWidth="638.0">
             <children>
                <Label styleClass="title-label" text="Add Screening" />
             </children>

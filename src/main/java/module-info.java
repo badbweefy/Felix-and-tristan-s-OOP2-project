@@ -5,4 +5,6 @@ module com.example.oop2project {
 
     opens com.example.oop2project to javafx.fxml;
     exports com.example.oop2project;
+    exports com.example.oop2project.controllers;
+    opens com.example.oop2project.controllers to javafx.fxml;
 }

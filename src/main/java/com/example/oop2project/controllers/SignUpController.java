@@ -67,14 +67,21 @@ public class SignUpController {
 
     private String getEmail() {
         String email = aEmailTextField.getText();
-        if (email.isEmpty() || email.contains(" ")) {
+        if (email.isEmpty() || email.contains(" ") || email.equals("manager")) {
             Alert alert = new Alert(Alert.AlertType.WARNING);
             alert.setTitle("Warning!");
             alert.setHeaderText("Invalid Email");
             alert.setContentText("Email cannot be empty or contain spaces");
             alert.showAndWait();
             throw new IllegalArgumentException("Email is empty");
-        } else if (doesAccountExist(email)) {
+        } else if (!email.contains("@") || !email.contains(".")) {
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setTitle("Warning!");
+            alert.setHeaderText("Invalid Email");
+            alert.setContentText("Email should contain a @ symbol and a .");
+            alert.showAndWait();
+            throw new IllegalArgumentException("email exists, this is to be changed later for legal reasons");
+        }else if (doesAccountExist(email)) {
             Alert alert = new Alert(Alert.AlertType.WARNING);
             alert.setTitle("Warning!");
             alert.setHeaderText("Invalid Email");

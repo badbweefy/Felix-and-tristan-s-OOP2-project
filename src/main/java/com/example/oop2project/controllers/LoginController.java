@@ -58,19 +58,21 @@ public class LoginController {
 
     @FXML
     protected void onContinueButton(ActionEvent event) throws IOException {
-
-
-        setaClient();
-        if (doesAccountExist(aClient) && isPasswordCorrect(aClient)) {
-            openClientView(event, getClient());
+        if (managerLogin()) {
+            openManagerView(event);
         } else {
-            Alert alert = new Alert(Alert.AlertType.WARNING);
-            alert.setTitle("Warning!");
-            alert.setHeaderText("Invalid Login credentials");
-            alert.setContentText("Invalid Username or password");
-            alert.showAndWait();
-        }
 
+            setaClient();
+            if (doesAccountExist(aClient) && isPasswordCorrect(aClient)) {
+                openClientView(event, getClient());
+            } else {
+                Alert alert = new Alert(Alert.AlertType.WARNING);
+                alert.setTitle("Warning!");
+                alert.setHeaderText("Invalid Login credentials");
+                alert.setContentText("Invalid Username or password");
+                alert.showAndWait();
+            }
+        }
     }
 
     private boolean doesAccountExist(Client pClient) {
@@ -106,6 +108,11 @@ public class LoginController {
         return this.aClient;
     }
 
+    private boolean managerLogin() {
+        // can be changed to anything its just manager is easier to remember
+        return emailTextField.getText().equals("manager") && passwordTextField.getText().equals("manager");
+    }
+
     private void openClientView(ActionEvent event, Client pClient) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("client-movies-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 400, 400);
@@ -124,6 +131,15 @@ public class LoginController {
         newSignUpController.getMap(pHashMap);
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         stage.setTitle("sign up");
+        stage.setScene(scene);
+        stage.show();
+    }
+
+    private void openManagerView(ActionEvent event) throws IOException {
+        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("manager-rooms-view.fxml"));
+        Scene scene = new Scene(fxmlLoader.load(), 400, 400);
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.setTitle("Client view");
         stage.setScene(scene);
         stage.show();
     }

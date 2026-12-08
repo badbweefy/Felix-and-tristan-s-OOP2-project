@@ -1,0 +1,76 @@
+package com.example.oop2project.controllers;
+
+import com.example.oop2project.HelloApplication;
+import com.example.oop2project.model.Client;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Scene;
+import javafx.scene.control.TextField;
+import javafx.stage.Stage;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public class LoginController {
+
+    Path filePath = Path.of("src/main/java/com/example/oop2project/account-credentials");
+
+    @FXML
+    private TextField emailTextField;
+
+    @FXML
+    private TextField passwordTextField;
+
+    private  Client aClient;
+
+    @FXML
+    protected void onSignUpButton(ActionEvent event) throws IOException {
+        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("Sign-Up-view.fxml"));
+        Scene scene = new Scene(fxmlLoader.load(), 320, 240);
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.setTitle("sign up");
+        stage.setScene(scene);
+        stage.show();
+    }
+
+    @FXML
+    protected void onContinueButton(ActionEvent event) throws IOException {
+
+        try (BufferedReader br = Files.newBufferedReader(filePath)) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                String[] credential = line.split(" ", 2);
+
+//                if (email.equals(credential[0])) {
+//
+//                }
+            }
+        }
+        catch (IOException e) {
+            // change later
+            throw new IllegalArgumentException("file does not exist");
+        }
+        openClientView(event, getClient());
+
+    }
+
+
+    private Client getClient() {
+        return this.aClient;
+    }
+
+    private void openClientView(ActionEvent event, Client pClient) throws IOException {
+        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("client-movies-view.fxml"));
+        ClientController newClientViewController = fxmlLoader.getController();
+        newClientViewController.setClient(pClient);
+        Scene scene = new Scene(fxmlLoader.load(), 320, 240);
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.setTitle("Client view");
+        stage.setScene(scene);
+        stage.show();
+    }
+}

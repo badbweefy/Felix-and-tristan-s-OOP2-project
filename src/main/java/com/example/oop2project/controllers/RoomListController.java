@@ -13,6 +13,9 @@ import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
+import javafx.util.Callback;
 
 import java.io.IOException;
 
@@ -23,11 +26,11 @@ public class RoomListController {
     @FXML
     private ListView<ScreeningRoom> roomListView;
     @FXML
-    private TextField roomIDField;
+    private TextField aIDField;
     @FXML
-    private TextField roomNameField;
+    private TextField aRoomTextField;
     @FXML
-    private TextField roomCapacityField;
+    private TextField aRoomCapacityField;
 
     @FXML
     private Button addButton;
@@ -44,32 +47,43 @@ public class RoomListController {
     public void initialize() {
         roomListView.setItems(ROOMS);
 
-        roomListView.setCellFactory(listView -> new ListCell<>() {
+        roomListView.setCellFactory(new Callback<ListView<ScreeningRoom>, ListCell<ScreeningRoom>>() {
             @Override
-            protected void updateItem(ScreeningRoom room, boolean empty) {
-                super.updateItem(room, empty);
-                if (empty || room == null) {
-                    setText(null);
-                } else {
-                    setText("Room #" + room.getRoomID() + " — " + room.getRoomName()
-                            + " (Capacity: " + room.getCapacity() + ")");
-                }
+            public ListCell<ScreeningRoom> call(ListView<ScreeningRoom> pListView) {
+                return new RoomCell();
             }
         });
 
-        roomListView.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, selectedRoom) -> {
-            if (selectedRoom != null) {
-                populateFields(selectedRoom);
+        roomListView.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<ScreeningRoom>() {
+            @Override
+            public void changed(ObservableValue<? extends ScreeningRoom> pObservable,
+                                ScreeningRoom pOldRoom, ScreeningRoom pSelectedRoom) {
+                if (pSelectedRoom != null) {
+                    populateFields(pSelectedRoom);
+                }
             }
         });
+    }
+
+    private static class RoomCell extends ListCell<ScreeningRoom> {
+        @Override
+        protected void updateItem(ScreeningRoom pRoom, boolean pEmpty) {
+            super.updateItem(pRoom, pEmpty);
+            if (pEmpty || pRoom == null) {
+                setText(null);
+            } else {
+                setText("Room #" + pRoom.getRoomID() + " — " + pRoom.getRoomName()
+                        + " (Capacity: " + pRoom.getCapacity() + ")");
+            }
+        }
     }
 
     @FXML
     private void addRoom() {
         try {
-            int roomID = validInt(roomIDField.getText(), "RoomID");
-            int capacity = validInt(roomCapacityField.getText(), "Room Capacity");
-            String name = validString(String.valueOf(roomNameField), "Room name");
+            int roomID = validInt(aIDField.getText(), "RoomID");
+            int capacity = validInt(aRoomCapacityField.getText(), "Room Capacity");
+            String name = validString(String.valueOf(aRoomTextField), "Room name");
 
             if (validID(roomID, null)) {
                 showAlert(Alert.AlertType.WARNING, "Duplicate Room ID", "Please select a room to update.");
@@ -94,9 +108,9 @@ public class RoomListController {
         }
 
         try {
-            int roomId = validInt(roomIDField.getText(), "Room ID");
-            int capacity = validInt(roomCapacityField.getText(), "Capacity");
-            String name = validString(roomNameField.getText(), "Room Name");
+            int roomId = validInt(aIDField.getText(), "Room ID");
+            int capacity = validInt(aRoomCapacityField.getText(), "Capacity");
+            String name = validString(aRoomTextField.getText(), "Room Name");
 
             if (validID(roomId, selectedRoom)) {
                 showAlert(Alert.AlertType.WARNING, "Duplicate Room ID",
@@ -148,9 +162,9 @@ public class RoomListController {
     }
 
     private void clearFields() {
-        if (roomIDField != null) roomIDField.clear();
-        if (roomNameField != null) roomNameField.clear();
-        if (roomCapacityField != null) roomCapacityField.clear();
+        this.aIDField.clear();
+        this.aRoomTextField.clear();
+        this.aRoomCapacityField.clear();
     }
 
     private boolean validID(int roomId, ScreeningRoom roomBeingEdited) {
@@ -164,9 +178,9 @@ public class RoomListController {
 
 
     private void populateFields(ScreeningRoom room) {
-        roomIDField.setText(String.valueOf(room.getRoomID()));
-        roomNameField.setText(room.getRoomName());
-        roomCapacityField.setText(String.valueOf(room.getCapacity()));
+        this.aIDField.setText(String.valueOf(room.getRoomID()));
+        this.aRoomTextField.setText(room.getRoomName());
+        this.aRoomCapacityField.setText(String.valueOf(room.getCapacity()));
     }
 
     private int validInt(String value, String name) {

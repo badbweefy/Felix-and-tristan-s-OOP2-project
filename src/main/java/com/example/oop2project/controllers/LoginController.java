@@ -31,26 +31,10 @@ public class LoginController {
     private Client aClient;
     private int finalID;
 
-    Map<Integer, Client> clientMap = new HashMap<>();
+    private HashMap<Integer, Client> clientMap = new HashMap<>();
 
     @FXML
     protected void initialize() {
-
-    }
-
-    @FXML
-    protected void onSignUpButton(ActionEvent event) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("Sign-Up-view.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 320, 240);
-        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        stage.setTitle("sign up");
-        stage.setScene(scene);
-        stage.show();
-    }
-
-    @FXML
-    protected void onContinueButton(ActionEvent event) throws IOException {
-
         int count = 0;
         try (BufferedReader br = Files.newBufferedReader(filePath)) {
             String line;
@@ -64,6 +48,16 @@ public class LoginController {
             throw new IllegalArgumentException("file does not exist");
         }
         finalID = count;
+    }
+
+    @FXML
+    protected void onSignUpButton(ActionEvent event) throws IOException {
+        openSignUpView(event, clientMap);
+    }
+
+    @FXML
+    protected void onContinueButton(ActionEvent event) throws IOException {
+
 
         setaClient();
         if (doesAccountExist(aClient)) {
@@ -80,7 +74,7 @@ public class LoginController {
 
     private boolean doesAccountExist(Client pClient) {
         Client exists = null;
-        for (int i = 1; i < finalID; i++) {
+        for (int i = 1; i <= finalID; i++) {
             if (pClient == clientMap.get(i)) {
                 exists = clientMap.get(i);
             }
@@ -95,7 +89,7 @@ public class LoginController {
 
     // idk what to name it since setClient is already a method for the client controller
     private void setaClient() {
-        for (int i = 1; i < finalID; i++) {
+        for (int i = 1; i <= finalID; i++) {
             if (clientMap.get(i).getName().equals(emailTextField.getText())) {
                 aClient = clientMap.get(i);
             }
@@ -109,11 +103,22 @@ public class LoginController {
 
     private void openClientView(ActionEvent event, Client pClient) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("client-movies-view.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 320, 240);
+        Scene scene = new Scene(fxmlLoader.load(), 400, 400);
         ClientController newClientViewController = fxmlLoader.getController();
         newClientViewController.setClient(pClient);
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         stage.setTitle("Client view");
+        stage.setScene(scene);
+        stage.show();
+    }
+
+    private void openSignUpView(ActionEvent event, HashMap pHashMap) throws IOException {
+        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("Sign-Up-view.fxml"));
+        Scene scene = new Scene(fxmlLoader.load(), 400, 400);
+        SignUpController newSignUpController = fxmlLoader.getController();
+        newSignUpController.getMap(pHashMap);
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.setTitle("sign up");
         stage.setScene(scene);
         stage.show();
     }

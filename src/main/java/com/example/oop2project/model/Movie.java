@@ -3,20 +3,21 @@ package com.example.oop2project.model;
 public class Movie {
     private int aRuntime;
     private String aTitle;
-    private int aMovieID;
+    private static int aMovieID = 0;
 
 
-    public Movie(int pRuntime, String pTitle, int pMovieID){
+    public Movie(int pRuntime, String pTitle){
         setRuntime(pRuntime);
         setTitle(pTitle);
-        setMovieID(pMovieID);
+        setMovieID(aMovieID);
+        aMovieID++;
     }
 
-    private void setRuntime(int pRuntime){
+    public void setRuntime(int pRuntime){
         this.aRuntime = pRuntime;
     }
 
-    private void setTitle(String pTitle){
+    public void setTitle(String pTitle){
         this.aTitle = pTitle;
     }
     private void setMovieID(int pMovieID){
@@ -32,4 +33,10 @@ public class Movie {
     public int getMovieID() {
         return this.aMovieID;
     }
+
+    @Override
+    public String toString() {
+        return getTitle();
+    }
+
 }

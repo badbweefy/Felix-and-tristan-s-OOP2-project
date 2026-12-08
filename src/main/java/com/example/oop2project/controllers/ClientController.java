@@ -24,6 +24,12 @@ public class ClientController {
     private Client aClient;
 
     @FXML
+    protected void initialize() {
+        idText.setText(String.valueOf(aClient.getClientId()));
+        usernameText.setText(aClient.getName());
+    }
+
+    @FXML
     protected void onBuyButton() {
 
     }

@@ -14,6 +14,8 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.HashMap;
+import java.util.Map;
 
 public class LoginController {
 
@@ -26,6 +28,25 @@ public class LoginController {
     private TextField passwordTextField;
 
     private  Client aClient;
+
+    Map<Integer, Client> clientMap = new HashMap<>();
+
+    @FXML
+    protected void initialize() {
+        int count = 0;
+        try (BufferedReader br = Files.newBufferedReader(filePath)) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                count++;
+                String[] credential = line.split(" ", 2);
+                clientMap.put(count, new Client(credential[0], count,  credential[0], credential[1] ));
+            }
+        }
+        catch (IOException e) {
+            // change later
+            throw new IllegalArgumentException("file does not exist");
+        }
+    }
 
     @FXML
     protected void onSignUpButton(ActionEvent event) throws IOException {
@@ -43,11 +64,7 @@ public class LoginController {
         try (BufferedReader br = Files.newBufferedReader(filePath)) {
             String line;
             while ((line = br.readLine()) != null) {
-                String[] credential = line.split(" ", 2);
 
-//                if (email.equals(credential[0])) {
-//
-//                }
             }
         }
         catch (IOException e) {
@@ -57,7 +74,7 @@ public class LoginController {
         openClientView(event, getClient());
 
     }
-
+    
 
     private Client getClient() {
         return this.aClient;

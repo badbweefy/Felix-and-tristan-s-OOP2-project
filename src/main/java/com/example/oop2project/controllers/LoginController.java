@@ -36,6 +36,8 @@ public class LoginController {
     @FXML
     protected void initialize() {
         int count = 0;
+
+        // MAKE SURE THERE IS AN EMPTY LINE AT THE BOTTOM OF THE TEXT FILE
         try (BufferedReader br = Files.newBufferedReader(filePath)) {
             String line;
             while ((line = br.readLine()) != null) {
@@ -60,7 +62,7 @@ public class LoginController {
 
 
         setaClient();
-        if (doesAccountExist(aClient)) {
+        if (doesAccountExist(aClient) && isPasswordCorrect(aClient)) {
             openClientView(event, getClient());
         } else {
             Alert alert = new Alert(Alert.AlertType.WARNING);
@@ -85,6 +87,11 @@ public class LoginController {
         } else {
             return true;
         }
+    }
+
+    private boolean isPasswordCorrect(Client pClient) {
+
+        return false;
     }
 
     // idk what to name it since setClient is already a method for the client controller

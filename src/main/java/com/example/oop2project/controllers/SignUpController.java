@@ -34,15 +34,19 @@ public class SignUpController {
 
     @FXML
     protected void onCreateAccountButton(ActionEvent event) throws IOException {
+        // MAKE SURE THERE IS AN EMPTY LINE AT THE BOTTOM OF THE TEXT FILE
         try {
             Files.writeString(filePath, getEmail() + " " + getPassword() + "\n", StandardOpenOption.CREATE, StandardOpenOption.APPEND);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
         int count = 0;
+
+        // MAKE SURE THERE IS AN EMPTY LINE AT THE BOTTOM OF THE TEXT FILE
         try (BufferedReader br = Files.newBufferedReader(filePath)) {
             String line;
             while ((line = br.readLine()) != null) {
+
                 count++;
                 String[] credential = line.split(" ", 2);
                 clientMap.put(count, new Client(credential[0], count, credential[0], credential[1]));

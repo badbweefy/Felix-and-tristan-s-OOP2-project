@@ -7,17 +7,16 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
 import java.io.BufferedReader;
-import java.io.FileReader;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.util.HashMap;
-import java.util.Map;
 
 public class SignUpController {
 
@@ -34,15 +33,19 @@ public class SignUpController {
 
     @FXML
     protected void onCreateAccountButton(ActionEvent event) throws IOException {
+        // MAKE SURE THERE IS AN EMPTY LINE AT THE BOTTOM OF THE TEXT FILE
         try {
             Files.writeString(filePath, getEmail() + " " + getPassword() + "\n", StandardOpenOption.CREATE, StandardOpenOption.APPEND);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
         int count = 0;
+
+        // MAKE SURE THERE IS AN EMPTY LINE AT THE BOTTOM OF THE TEXT FILE
         try (BufferedReader br = Files.newBufferedReader(filePath)) {
             String line;
             while ((line = br.readLine()) != null) {
+
                 count++;
                 String[] credential = line.split(" ", 2);
                 clientMap.put(count, new Client(credential[0], count, credential[0], credential[1]));
@@ -64,11 +67,19 @@ public class SignUpController {
 
     private String getEmail() {
         String email = aEmailTextField.getText();
-        if (email.isEmpty()) {
-            throw new IllegalArgumentException("email cannot be empty");
-        } else if (email.contains(" ")) {
-            throw new IllegalArgumentException("email can not contain a space");
+        if (email.isEmpty() || email.contains(" ")) {
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setTitle("Warning!");
+            alert.setHeaderText("Invalid Email");
+            alert.setContentText("Email cannot be empty or contain spaces");
+            alert.showAndWait();
+            throw new IllegalArgumentException("Email is empty");
         } else if (doesAccountExist(email)) {
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setTitle("Warning!");
+            alert.setHeaderText("Invalid Email");
+            alert.setContentText("Email cannot be empty or contain spaces");
+            alert.showAndWait();
             throw new IllegalArgumentException("email exists, this is to be changed later for legal reasons");
         }
         else {
@@ -78,12 +89,14 @@ public class SignUpController {
 
     private String getPassword() {
         String password = aPasswordTextField.getText();
-        if (password.isEmpty()) {
-            throw new IllegalArgumentException("email cannot be empty");
-        } else if (password.contains(" ")) {
-            throw new IllegalArgumentException("email can not contain a space");
-        }
-        else {
+        if (password.isEmpty() || password.contains(" ")) {
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setTitle("Warning!");
+            alert.setHeaderText("Invalid Password");
+            alert.setContentText("Password cannot be empty or contain spaces");
+            alert.showAndWait();
+            throw new IllegalArgumentException("Password cannot be empty or contain spaces");
+        } else {
             return password;
         }
     }
@@ -104,21 +117,6 @@ public class SignUpController {
         }
 
         return false;
-    }
-// could delete later, dont think this is needed
-    private int getId() {
-        int count = 0;
-        try (BufferedReader br = Files.newBufferedReader(filePath)) {
-            String line;
-            while ((line = br.readLine()) != null) {
-                count++;
-            }
-        }
-        catch (IOException e) {
-            // change later
-            throw new IllegalArgumentException("file does not exist");
-        }
-        return count;
     }
 
     public void getMap(HashMap pHashMap) {

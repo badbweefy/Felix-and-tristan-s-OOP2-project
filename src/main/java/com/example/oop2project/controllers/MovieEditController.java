@@ -2,8 +2,12 @@ package com.example.oop2project.controllers;
 
 import com.example.oop2project.model.*;
 import javafx.fxml.*;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.util.List;
 
 import static com.example.oop2project.model.MovieList.aMovies;
@@ -140,8 +144,10 @@ public class MovieEditController {
     }
 
     @FXML
-    private void handleBack() {
-
+    private void handleBack() throws IOException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("manager-rooms-view.fxml"));
+        Parent root = loader.load();
+        Stage stage = (Stage) backButton.getScene().getWindow();
+        stage.setScene(new Scene(root));
     }
-
 }

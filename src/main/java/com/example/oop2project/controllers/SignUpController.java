@@ -7,17 +7,16 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
 import java.io.BufferedReader;
-import java.io.FileReader;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.util.HashMap;
-import java.util.Map;
 
 public class SignUpController {
 
@@ -68,11 +67,19 @@ public class SignUpController {
 
     private String getEmail() {
         String email = aEmailTextField.getText();
-        if (email.isEmpty()) {
-            throw new IllegalArgumentException("email cannot be empty");
-        } else if (email.contains(" ")) {
-            throw new IllegalArgumentException("email can not contain a space");
+        if (email.isEmpty() || email.contains(" ")) {
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setTitle("Warning!");
+            alert.setHeaderText("Invalid Email");
+            alert.setContentText("Email cannot be empty or contain spaces");
+            alert.showAndWait();
+            throw new IllegalArgumentException("Email is empty");
         } else if (doesAccountExist(email)) {
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setTitle("Warning!");
+            alert.setHeaderText("Invalid Email");
+            alert.setContentText("Email cannot be empty or contain spaces");
+            alert.showAndWait();
             throw new IllegalArgumentException("email exists, this is to be changed later for legal reasons");
         }
         else {
@@ -82,12 +89,14 @@ public class SignUpController {
 
     private String getPassword() {
         String password = aPasswordTextField.getText();
-        if (password.isEmpty()) {
-            throw new IllegalArgumentException("email cannot be empty");
-        } else if (password.contains(" ")) {
-            throw new IllegalArgumentException("email can not contain a space");
-        }
-        else {
+        if (password.isEmpty() || password.contains(" ")) {
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setTitle("Warning!");
+            alert.setHeaderText("Invalid Password");
+            alert.setContentText("Password cannot be empty or contain spaces");
+            alert.showAndWait();
+            throw new IllegalArgumentException("Password cannot be empty or contain spaces");
+        } else {
             return password;
         }
     }

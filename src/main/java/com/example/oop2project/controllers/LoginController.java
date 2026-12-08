@@ -16,7 +16,6 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
-import java.util.Map;
 
 public class LoginController {
 
@@ -90,11 +89,7 @@ public class LoginController {
     }
 
     private boolean isPasswordCorrect(Client pClient) {
-        if (pClient.getPassword().equals(passwordTextField.getText())) {
-            return true;
-        }
-
-        return false;
+        return pClient.getPassword().equals(passwordTextField.getText());
     }
 
     // idk what to name it since setClient is already a method for the client controller

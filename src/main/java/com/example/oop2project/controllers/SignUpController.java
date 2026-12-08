@@ -109,21 +109,6 @@ public class SignUpController {
 
         return false;
     }
-// could delete later, dont think this is needed
-    private int getId() {
-        int count = 0;
-        try (BufferedReader br = Files.newBufferedReader(filePath)) {
-            String line;
-            while ((line = br.readLine()) != null) {
-                count++;
-            }
-        }
-        catch (IOException e) {
-            // change later
-            throw new IllegalArgumentException("file does not exist");
-        }
-        return count;
-    }
 
     public void getMap(HashMap pHashMap) {
         this.clientMap = pHashMap;

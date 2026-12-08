@@ -90,6 +90,9 @@ public class LoginController {
     }
 
     private boolean isPasswordCorrect(Client pClient) {
+        if (pClient.getPassword().equals(passwordTextField.getText())) {
+            return true;
+        }
 
         return false;
     }

@@ -36,7 +36,6 @@ public class SignUpController {
             throw new RuntimeException(e);
         }
 
-        new Client(getEmail(), getId(), getEmail(), getPassword());
 
         FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("Login-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 320, 240);

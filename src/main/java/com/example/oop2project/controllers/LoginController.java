@@ -7,6 +7,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
@@ -28,6 +29,7 @@ public class LoginController {
     private TextField passwordTextField;
 
     private  Client aClient;
+    private int finalID;
 
     Map<Integer, Client> clientMap = new HashMap<>();
 
@@ -46,6 +48,7 @@ public class LoginController {
             // change later
             throw new IllegalArgumentException("file does not exist");
         }
+        finalID = count;
     }
 
     @FXML
@@ -61,20 +64,45 @@ public class LoginController {
     @FXML
     protected void onContinueButton(ActionEvent event) throws IOException {
 
-        try (BufferedReader br = Files.newBufferedReader(filePath)) {
-            String line;
-            while ((line = br.readLine()) != null) {
+//        try (BufferedReader br = Files.newBufferedReader(filePath)) {
+//            String line;
+//            while ((line = br.readLine()) != null) {
+//
+//            }
+//        }
+//        catch (IOException e) {
+//            // change later
+//            throw new IllegalArgumentException("file does not exist");
+//        }
 
-            }
+
+        if (doesAccountExist(aClient)) {
+            openClientView(event, getClient());
+        } else {
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setTitle("Warning!");
+            alert.setHeaderText("Invalid Login credentials");
+            alert.setContentText("Invalid Username or password");
         }
-        catch (IOException e) {
-            // change later
-            throw new IllegalArgumentException("file does not exist");
-        }
-        openClientView(event, getClient());
 
     }
-    
+
+    private boolean doesAccountExist(Client pClient) {
+        Client exists = null;
+        for (int i = 0; i < finalID; i++) {
+            if (pClient == clientMap.get(i)) {
+                exists = clientMap.get(i);
+            }
+        }
+
+
+        if (exists == null) {
+            return false;
+        } else {
+            return true;
+        }
+    }
+
 
     private Client getClient() {
         return this.aClient;

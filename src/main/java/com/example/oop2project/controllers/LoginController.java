@@ -28,27 +28,14 @@ public class LoginController {
     @FXML
     private TextField passwordTextField;
 
-    private  Client aClient;
+    private Client aClient;
     private int finalID;
 
     Map<Integer, Client> clientMap = new HashMap<>();
 
     @FXML
     protected void initialize() {
-        int count = 0;
-        try (BufferedReader br = Files.newBufferedReader(filePath)) {
-            String line;
-            while ((line = br.readLine()) != null) {
-                count++;
-                String[] credential = line.split(" ", 2);
-                clientMap.put(count, new Client(credential[0], count,  credential[0], credential[1] ));
-            }
-        }
-        catch (IOException e) {
-            // change later
-            throw new IllegalArgumentException("file does not exist");
-        }
-        finalID = count;
+
     }
 
     @FXML
@@ -64,18 +51,21 @@ public class LoginController {
     @FXML
     protected void onContinueButton(ActionEvent event) throws IOException {
 
-//        try (BufferedReader br = Files.newBufferedReader(filePath)) {
-//            String line;
-//            while ((line = br.readLine()) != null) {
-//
-//            }
-//        }
-//        catch (IOException e) {
-//            // change later
-//            throw new IllegalArgumentException("file does not exist");
-//        }
+        int count = 0;
+        try (BufferedReader br = Files.newBufferedReader(filePath)) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                count++;
+                String[] credential = line.split(" ", 2);
+                clientMap.put(count, new Client(credential[0], count, credential[0], credential[1]));
+            }
+        } catch (IOException e) {
+            // change later
+            throw new IllegalArgumentException("file does not exist");
+        }
+        finalID = count;
 
-
+        setaClient();
         if (doesAccountExist(aClient)) {
             openClientView(event, getClient());
         } else {
@@ -83,23 +73,32 @@ public class LoginController {
             alert.setTitle("Warning!");
             alert.setHeaderText("Invalid Login credentials");
             alert.setContentText("Invalid Username or password");
+            alert.showAndWait();
         }
 
     }
 
     private boolean doesAccountExist(Client pClient) {
         Client exists = null;
-        for (int i = 0; i < finalID; i++) {
+        for (int i = 1; i < finalID; i++) {
             if (pClient == clientMap.get(i)) {
                 exists = clientMap.get(i);
             }
         }
 
-
         if (exists == null) {
             return false;
         } else {
             return true;
+        }
+    }
+
+    // idk what to name it since setClient is already a method for the client controller
+    private void setaClient() {
+        for (int i = 1; i < finalID; i++) {
+            if (clientMap.get(i).getName().equals(emailTextField.getText())) {
+                aClient = clientMap.get(i);
+            }
         }
     }
 
@@ -110,9 +109,9 @@ public class LoginController {
 
     private void openClientView(ActionEvent event, Client pClient) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("client-movies-view.fxml"));
+        Scene scene = new Scene(fxmlLoader.load(), 320, 240);
         ClientController newClientViewController = fxmlLoader.getController();
         newClientViewController.setClient(pClient);
-        Scene scene = new Scene(fxmlLoader.load(), 320, 240);
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         stage.setTitle("Client view");
         stage.setScene(scene);

@@ -25,8 +25,7 @@ public class ClientController {
 
     @FXML
     protected void initialize() {
-        idText.setText(String.valueOf(aClient.getClientId()));
-        usernameText.setText(aClient.getName());
+
     }
 
     @FXML
@@ -41,5 +40,7 @@ public class ClientController {
 
     public void setClient(Client pClient) {
         this.aClient = pClient;
+        idText.setText(String.valueOf(aClient.getClientId()));
+        usernameText.setText(aClient.getName());
     }
 }

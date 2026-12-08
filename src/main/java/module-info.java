@@ -1,6 +1,7 @@
 module com.example.oop2project {
     requires javafx.controls;
     requires javafx.fxml;
+    requires java.desktop;
 
 
     opens com.example.oop2project to javafx.fxml;

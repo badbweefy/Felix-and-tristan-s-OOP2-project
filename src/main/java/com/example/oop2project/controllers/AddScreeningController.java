@@ -5,16 +5,21 @@ import com.example.oop2project.model.Movie;
 import com.example.oop2project.model.Screening;
 import com.example.oop2project.model.ScreeningRoom;
 import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
+import javafx.util.Callback;
 
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+
+import com.example.oop2project.model.ScreeningRoom;
 
 import static com.example.oop2project.controllers.RoomListController.ROOMS;
 import static com.example.oop2project.model.MovieList.aMovies;
@@ -27,10 +32,6 @@ import static com.example.oop2project.model.ScreeningList.aScreening;
 public class AddScreeningController {
 
     private static final String MANAGER_VIEW = "/com/example/oop2project/manager-rooms-view.fxml";
-
-    // change it to the actual link i used this as a placeholder
-    private static final String MANAGER_VIEW = "/com/example/oop2project/manager-view.fxml";
-
 
     /**
      * saves date/time
@@ -55,7 +56,6 @@ public class AddScreeningController {
      */
     @FXML
     protected void initialize() {
-
         screeningTimesListView.setItems(FXCollections.observableArrayList(
                 LocalTime.of(10, 0), LocalTime.of(13, 0), LocalTime.of(16, 0),
                 LocalTime.of(19, 0), LocalTime.of(21, 30)));
@@ -74,10 +74,6 @@ public class AddScreeningController {
                 return new RoomCell();
             }
         });
-
-        screeningTimesListView.setItems(moviesListView.getTimeSlots());
-        ManagerController.fillMovieList(moviesListView);
-        ManagerController.fillRoomList(roomsListView);
     }
 
     /**
@@ -99,8 +95,6 @@ public class AddScreeningController {
         Screening screening = new Screening(nextID(), room.getRoomID(), movie.getMovieID());
         screening.setDateTime(LocalDateTime.of(date, time));
         aScreening.add(screening);
-        screening.setDataTime(LocalDateTime.of(date, time));
-        ManagerController.getScreening().add(screening);
         onBack();
     }
 
@@ -125,7 +119,6 @@ public class AddScreeningController {
     private int nextID() {
         int max = 0;
         for (Screening screening : aScreening){
-        for (Screening screening : ManagerController.getScreenings()){
             if (screening.getScreeningId() > max) {
                 max = screening.getScreeningId();
             }

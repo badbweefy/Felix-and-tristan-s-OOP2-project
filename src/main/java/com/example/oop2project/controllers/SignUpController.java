@@ -18,19 +18,43 @@ import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.util.HashMap;
 
+/**
+ *controls the sign-up screen
+ * allows new clients to create an account and saves their credentials to the text file
+ *
+ * @author felix malboeuf
+ */
 public class SignUpController {
 
+    /**
+     * text field used to enter the clients email
+     */
     @FXML
     private TextField aEmailTextField;
 
+    /**
+     * text field used to enter the clients password
+     */
     @FXML
     private TextField aPasswordTextField;
 
+    /**
+     * store registered clients using the id as keys
+     */
     private HashMap<Integer, Client> clientMap = new HashMap<>();
 
+    /**
+     * path to the file that has the text file with the credentials
+     */
     Path filePath = Path.of("src/main/java/com/example/oop2project/account-credentials");
 
-
+    /**
+     * creates a new account by saving the entered credentials to the account file
+     * and returning to the login screen
+     *
+     * @param event  the button click event
+     * @throws IOException if the login view cannot be loaded
+     */
     @FXML
     protected void onCreateAccountButton(ActionEvent event) throws IOException {
         // MAKE SURE THERE IS AN EMPTY LINE AT THE BOTTOM OF THE TEXT FILE
@@ -64,7 +88,12 @@ public class SignUpController {
     }
 
 
-
+    /**
+     * gets and validates the email entered by the client
+     * checks that the email is not empty and has no spaces since that would ruin the way credentials are kept
+     * checks for the email format and if the email exists or not
+     * @return the email
+     */
     private String getEmail() {
         String email = aEmailTextField.getText();
         if (email.isEmpty() || email.contains(" ") || email.equals("manager")) {
@@ -94,6 +123,12 @@ public class SignUpController {
         }
     }
 
+    /**
+     * gets and validates the password entered by the client
+     * checks that the password is not empty and contains no spaces
+     *
+     * @return the validated password
+     */
     private String getPassword() {
         String password = aPasswordTextField.getText();
         if (password.isEmpty() || password.contains(" ")) {
@@ -108,6 +143,12 @@ public class SignUpController {
         }
     }
 
+    /**
+     * checks if the email already exists
+     *
+     * @param email the email that is being checked
+     * @return true if the account exists, false otherwise
+     */
     private boolean doesAccountExist(String email) {
         try (BufferedReader br = Files.newBufferedReader(filePath)) {
             String line;
@@ -126,6 +167,11 @@ public class SignUpController {
         return false;
     }
 
+    /**
+     * recieves and stores the client map from the login controller
+     *
+     * @param pHashMap the map containing registered clients
+     */
     public void getMap(HashMap pHashMap) {
         this.clientMap = pHashMap;
     }

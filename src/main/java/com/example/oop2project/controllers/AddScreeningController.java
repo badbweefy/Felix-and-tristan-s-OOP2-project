@@ -1,79 +1,68 @@
-package com.example.oop2project.controllers;
 
+package com.example.oop2project.controllers;
 
 import com.example.oop2project.model.Movie;
 import com.example.oop2project.model.Screening;
 import com.example.oop2project.model.ScreeningRoom;
 import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
-import javafx.util.Callback;
-
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
-import java.time.format.DateTimeFormatter;
-
-import com.example.oop2project.model.ScreeningRoom;
 
 import static com.example.oop2project.controllers.RoomListController.ROOMS;
 import static com.example.oop2project.model.MovieList.aMovies;
-import static com.example.oop2project.model.ScreeningList.aScreening;
+import static com.example.oop2project.model.ScreeningList.aScreenings;
 
 /**
  * @link ManagerViewController
  */
-
 public class AddScreeningController {
 
-    private static final String MANAGER_VIEW = "/com/example/oop2project/manager-rooms-view.fxml";
+    private static final String MANAGER_VIEW = "/com/example/oop2project/manager-view.fxml";
 
     /**
      * saves date/time
      */
     @FXML private DatePicker datePicker;
+
     /**
-     *  a list to saves time data
+     * a list to saves time data
      */
     @FXML private ListView<LocalTime> screeningTimesListView;
+
     /**
-     *  a list that saves movies data
+     * a list that saves movies data
      */
     @FXML private ListView<Movie> moviesListView;
+
     /**
-     *  a list that saves screenings data
+     * a list that saves screenings data
      */
     @FXML private ListView<ScreeningRoom> roomsListView;
+
     @FXML private Button backButton;
 
     /**
-     * fills the time move and room list
+     * fills the time movie and room list
      */
     @FXML
     protected void initialize() {
+
         screeningTimesListView.setItems(FXCollections.observableArrayList(
                 LocalTime.of(10, 0), LocalTime.of(13, 0), LocalTime.of(16, 0),
                 LocalTime.of(19, 0), LocalTime.of(21, 30)));
+
         moviesListView.setItems(aMovies);
         roomsListView.setItems(ROOMS);
 
-        moviesListView.setCellFactory(new Callback<ListView<Movie>, ListCell<Movie>>() {
-            @Override
-            public ListCell<Movie> call(ListView<Movie> pListView) {
-                return new MovieCell();
-            }
-        });
-        roomsListView.setCellFactory(new Callback<ListView<ScreeningRoom>, ListCell<ScreeningRoom>>() {
-            @Override
-            public ListCell<ScreeningRoom> call(ListView<ScreeningRoom> pListView) {
-                return new RoomCell();
-            }
-        });
+        moviesListView.setCellFactory(pListView -> new MovieCell());
+        roomsListView.setCellFactory(pListView -> new RoomCell());
     }
 
     /**
@@ -81,6 +70,7 @@ public class AddScreeningController {
      */
     @FXML
     private void onSave() {
+
         LocalDate date = datePicker.getValue();
         LocalTime time = screeningTimesListView.getSelectionModel().getSelectedItem();
         Movie movie = moviesListView.getSelectionModel().getSelectedItem();
@@ -91,10 +81,10 @@ public class AddScreeningController {
             return;
         }
 
-
         Screening screening = new Screening(nextID(), room.getRoomID(), movie.getMovieID());
         screening.setDateTime(LocalDateTime.of(date, time));
-        aScreening.add(screening);
+        aScreenings.add(screening);
+
         onBack();
     }
 
@@ -111,23 +101,22 @@ public class AddScreeningController {
         }
     }
 
-
     /**
-     *
      * @return returns a high id number and if id is null it returns one
      */
     private int nextID() {
         int max = 0;
-        for (Screening screening : aScreening){
+
+        for (Screening screening : aScreenings) {
             if (screening.getScreeningId() > max) {
                 max = screening.getScreeningId();
             }
         }
+
         return max + 1;
     }
 
     /**
-     *
      * @param pmessage shows the text
      */
     private void showError(String pmessage) {
@@ -143,6 +132,7 @@ public class AddScreeningController {
         @Override
         protected void updateItem(Movie pMovie, boolean pEmpty) {
             super.updateItem(pMovie, pEmpty);
+
             if (pEmpty || pMovie == null) {
                 setText(null);
             } else {
@@ -158,6 +148,7 @@ public class AddScreeningController {
         @Override
         protected void updateItem(ScreeningRoom pRoom, boolean pEmpty) {
             super.updateItem(pRoom, pEmpty);
+
             if (pEmpty || pRoom == null) {
                 setText(null);
             } else {
@@ -165,5 +156,4 @@ public class AddScreeningController {
             }
         }
     }
-
 }

@@ -225,7 +225,7 @@ public class LoginController {
      * @throws IOException if the manager view cannnot be loaded
      */
     private void openManagerView(ActionEvent event) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("manager-rooms-view.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("manager-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 400, 400);
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         stage.setTitle("Client view");

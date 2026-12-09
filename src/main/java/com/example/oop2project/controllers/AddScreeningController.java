@@ -4,21 +4,15 @@ package com.example.oop2project.controllers;
 import com.example.oop2project.model.Movie;
 import com.example.oop2project.model.Screening;
 import com.example.oop2project.model.ScreeningRoom;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
-import javafx.util.Callback;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
-import java.time.format.DateTimeFormatter;
-
-import com.example.oop2project.model.ScreeningRoom;
 
 /**
  * @link ManagerViewController
@@ -26,7 +20,7 @@ import com.example.oop2project.model.ScreeningRoom;
 
 public class AddScreeningController {
     // change it to the actual link i used this as a placeholder
-    private static final String MANAGER_VIEW = "/com/example/oop2project/manager-rooms-view.fxml";
+    private static final String MANAGER_VIEW = "/com/example/oop2project/manager-view.fxml";
 
     /**
      * @varible for date/time
@@ -52,8 +46,8 @@ public class AddScreeningController {
     @FXML
     protected void initialize() {
         screeningTimesListView.setItems(moviesListView.getTimeSlots());
-        ManagerViewController.fillMovieList(moviesListView);
-        ManagerViewController.fillRoomList(roomsListView);
+        ManagerController.fillMovieList(moviesListView);
+        ManagerController.fillRoomList(roomsListView);
     }
 
     /**
@@ -74,7 +68,7 @@ public class AddScreeningController {
 
         Screening screening = new Screening(nextID(), room.getRoomID(), movie.getMovieID());
         screening.setDataTime(LocalDateTime.of(date, time));
-        ManagerViewController.getScreening().add(screening);
+        ManagerController.getScreening().add(screening);
         onBack();
     }
 
@@ -98,7 +92,7 @@ public class AddScreeningController {
      */
     private int nextID() {
         int max = 0;
-        for (Screening screening : ManagerViewController.getScreenings()){
+        for (Screening screening : ManagerController.getScreenings()){
             if (screening.getScreeningId() > max) {
                 max = screening.getScreeningId();
             }

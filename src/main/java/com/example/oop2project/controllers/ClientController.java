@@ -3,7 +3,6 @@ package com.example.oop2project.controllers;
 import com.example.oop2project.HelloApplication;
 import com.example.oop2project.model.Client;
 import com.example.oop2project.model.Movie;
-import com.example.oop2project.model.MovieList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -18,6 +17,7 @@ import javafx.stage.Stage;
 import java.io.IOException;
 
 import static com.example.oop2project.model.MovieList.aMovies;
+import static com.example.oop2project.model.ScreeningList.aScreenings;
 
 /**
  *controls the client movie screen
@@ -147,7 +147,7 @@ public class ClientController {
      */
     private void setShowtimes() {
         // have to wait for showtime to be finished
-        this.ShowtimeListView.setItems(managerController.getShowtimes());
+        this.ShowtimeListView.setItems(aScreenings);
     }
 
 

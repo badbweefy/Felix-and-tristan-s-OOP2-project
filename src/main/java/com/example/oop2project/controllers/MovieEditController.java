@@ -7,9 +7,15 @@ import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
 import java.io.IOException;
-
 import static com.example.oop2project.model.MovieList.aMovies;
 
+/**
+ * Controller responsible for managing movies in the manager interface.
+ * Allows managers to add, edit, and delete movies, as well as navigate
+ * back to the manager view.
+ *
+ * @author Felix Leblanc Roy
+ */
 public class MovieEditController {
     private Movie aSelectedMovie;
 
@@ -34,15 +40,27 @@ public class MovieEditController {
     @FXML
     private TextField runtimeField;
 
+    /**
+     * Populates the movie ListView with the application's observable
+     * list of movies.
+     */
     public void setMovies() {
         this.movieList.setItems(aMovies);
     }
 
+    /**
+     * Initializes the controller by populating the movie ListView.
+     */
     @FXML
     private void initialize() {
         setMovies();
     }
 
+    /**
+     * Adds a new movie using the title and runtime entered in the text fields.
+     * Displays a warning if information is missing or an error if the
+     * runtime is not a valid integer.
+     */
     @FXML
     private void handleAdd() {
         if(!this.movieNameField.getText().isBlank() && !this.runtimeField.getText().isBlank()) {
@@ -73,6 +91,15 @@ public class MovieEditController {
         }
     }
 
+    /**
+     * Handles the selection and modification of a movie.
+     * When the Edit button is clicked, loads the selected movie's
+     * information into the text fields. When Save is clicked, updates
+     * the selected movie with the entered information.
+     *
+     * Displays appropriate alerts if no movie is selected, information
+     * is missing, or the runtime is invalid.
+     */
     @FXML
     private void handleEdit() {
         if(this.editButton.getText().equals("Edit")) {
@@ -124,6 +151,10 @@ public class MovieEditController {
         }
     }
 
+    /**
+     * Deletes the currently selected movie from the observable movie list.
+     * Displays a warning if no movie has been selected.
+     */
     @FXML
     private void handleDelete() {
         aSelectedMovie = movieList.getSelectionModel().getSelectedItem();
@@ -140,6 +171,11 @@ public class MovieEditController {
         aSelectedMovie = null;
     }
 
+    /**
+     * Returns to the manager view.
+     *
+     * @throws IOException if the manager FXML file cannot be loaded
+     */
     @FXML
     private void handleBack() throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("manager-view.fxml"));

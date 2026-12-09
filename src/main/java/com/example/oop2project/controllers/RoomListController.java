@@ -16,12 +16,11 @@ import javafx.stage.Stage;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.util.Callback;
+import static com.example.oop2project.model.RoomList.ROOMS;
 
 import java.io.IOException;
 
 public class RoomListController {
-
-    private static final ObservableList<ScreeningRoom> ROOMS = FXCollections.observableArrayList();
 
     @FXML
     private ListView<ScreeningRoom> roomListView;

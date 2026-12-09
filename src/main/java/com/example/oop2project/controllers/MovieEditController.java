@@ -6,14 +6,12 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
-
 import java.io.IOException;
-import java.util.List;
 
 import static com.example.oop2project.model.MovieList.aMovies;
 
 public class MovieEditController {
-    private Movie selectedMovie;
+    private Movie aSelectedMovie;
 
     @FXML
     private ListView<Movie> movieList;
@@ -78,9 +76,9 @@ public class MovieEditController {
     @FXML
     private void handleEdit() {
         if(this.editButton.getText().equals("Edit")) {
-            selectedMovie = movieList.getSelectionModel().getSelectedItem();
+            aSelectedMovie = movieList.getSelectionModel().getSelectedItem();
 
-            if (selectedMovie == null) {
+            if (aSelectedMovie == null) {
                 Alert alert = new Alert(Alert.AlertType.WARNING);
                 alert.setTitle("No Movie Selected");
                 alert.setContentText("Please select a movie to edit.");
@@ -88,8 +86,8 @@ public class MovieEditController {
                 return;
             }
 
-            movieNameField.setText(selectedMovie.getTitle());
-            runtimeField.setText(String.valueOf(selectedMovie.getRuntime()));
+            movieNameField.setText(aSelectedMovie.getTitle());
+            runtimeField.setText(String.valueOf(aSelectedMovie.getRuntime()));
 
             editButton.setText("Save");
 
@@ -106,8 +104,8 @@ public class MovieEditController {
                 String movieName = movieNameField.getText();
                 int runtime = Integer.parseInt(runtimeField.getText());
 
-                selectedMovie.setTitle(movieName);
-                selectedMovie.setRuntime(runtime);
+                aSelectedMovie.setTitle(movieName);
+                aSelectedMovie.setRuntime(runtime);
 
                 movieList.refresh();
 
@@ -115,7 +113,7 @@ public class MovieEditController {
                 runtimeField.clear();
 
                 editButton.setText("Edit");
-                selectedMovie = null;
+                aSelectedMovie = null;
 
             } catch (Exception e) {
                 Alert alert = new Alert(Alert.AlertType.ERROR);
@@ -128,9 +126,9 @@ public class MovieEditController {
 
     @FXML
     private void handleDelete() {
-        selectedMovie = movieList.getSelectionModel().getSelectedItem();
+        aSelectedMovie = movieList.getSelectionModel().getSelectedItem();
 
-        if (selectedMovie == null) {
+        if (aSelectedMovie == null) {
             Alert alert = new Alert(Alert.AlertType.WARNING);
             alert.setTitle("No Movie Selected");
             alert.setContentText("Please select a movie to delete.");
@@ -138,14 +136,13 @@ public class MovieEditController {
             return;
         }
 
-        aMovies.remove(selectedMovie);
-        movieList.refresh();
-        selectedMovie = null;
+        aMovies.remove(aSelectedMovie);
+        aSelectedMovie = null;
     }
 
     @FXML
     private void handleBack() throws IOException {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("manager-rooms-view.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("manager-view.fxml"));
         Parent root = loader.load();
         Stage stage = (Stage) backButton.getScene().getWindow();
         stage.setScene(new Scene(root));

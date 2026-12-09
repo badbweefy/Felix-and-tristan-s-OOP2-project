@@ -147,7 +147,7 @@ public class ClientController {
      */
     private void setShowtimes() {
         // have to wait for showtime to be finished
-        this.ShowtimeListView.setItems(aMovies);
+        this.ShowtimeListView.setItems(managerController.getShowtimes());
     }
 
 

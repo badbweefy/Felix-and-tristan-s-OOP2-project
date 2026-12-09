@@ -21,7 +21,7 @@ import java.io.IOException;
 
 public class RoomListController {
 
-    private static final ObservableList<ScreeningRoom> ROOMS = FXCollections.observableArrayList();
+    static final ObservableList<ScreeningRoom> ROOMS = FXCollections.observableArrayList();
 
     @FXML
     private ListView<ScreeningRoom> roomListView;

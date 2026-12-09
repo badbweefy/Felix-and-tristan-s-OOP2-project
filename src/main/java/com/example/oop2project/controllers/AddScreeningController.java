@@ -13,6 +13,7 @@ import javafx.scene.control.*;
 import javafx.stage.Stage;
 import javafx.util.Callback;
 
+
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -20,28 +21,32 @@ import java.time.format.DateTimeFormatter;
 
 import com.example.oop2project.model.ScreeningRoom;
 
+import static com.example.oop2project.controllers.RoomListController.ROOMS;
+import static com.example.oop2project.model.MovieList.aMovies;
+import static com.example.oop2project.model.ScreeningList.aScreening;
+
 /**
  * @link ManagerViewController
  */
 
 public class AddScreeningController {
-    // change it to the actual link i used this as a placeholder
+
     private static final String MANAGER_VIEW = "/com/example/oop2project/manager-rooms-view.fxml";
 
     /**
-     * @varible for date/time
+     * saves date/time
      */
     @FXML private DatePicker datePicker;
     /**
-     * @variable for a list to saves time data
+     *  a list to saves time data
      */
     @FXML private ListView<LocalTime> screeningTimesListView;
     /**
-     * @variable for a list that saves movies data
+     *  a list that saves movies data
      */
     @FXML private ListView<Movie> moviesListView;
     /**
-     * @variable for a list that saves screenings data
+     *  a list that saves screenings data
      */
     @FXML private ListView<ScreeningRoom> roomsListView;
     @FXML private Button backButton;
@@ -51,9 +56,24 @@ public class AddScreeningController {
      */
     @FXML
     protected void initialize() {
-        screeningTimesListView.setItems(moviesListView.getTimeSlots());
-        ManagerViewController.fillMovieList(moviesListView);
-        ManagerViewController.fillRoomList(roomsListView);
+        screeningTimesListView.setItems(FXCollections.observableArrayList(
+                LocalTime.of(10, 0), LocalTime.of(13, 0), LocalTime.of(16, 0),
+                LocalTime.of(19, 0), LocalTime.of(21, 30)));
+        moviesListView.setItems(aMovies);
+        roomsListView.setItems(ROOMS);
+
+        moviesListView.setCellFactory(new Callback<ListView<Movie>, ListCell<Movie>>() {
+            @Override
+            public ListCell<Movie> call(ListView<Movie> pListView) {
+                return new MovieCell();
+            }
+        });
+        roomsListView.setCellFactory(new Callback<ListView<ScreeningRoom>, ListCell<ScreeningRoom>>() {
+            @Override
+            public ListCell<ScreeningRoom> call(ListView<ScreeningRoom> pListView) {
+                return new RoomCell();
+            }
+        });
     }
 
     /**
@@ -66,15 +86,15 @@ public class AddScreeningController {
         Movie movie = moviesListView.getSelectionModel().getSelectedItem();
         ScreeningRoom room = roomsListView.getSelectionModel().getSelectedItem();
 
-        if (date == null || time == null || movie == null || room == null) ;
-        {
+        if (date == null || time == null || movie == null || room == null) {
             showError("select a date, a time, a movie or a room");
+            return;
         }
-        return;
+
 
         Screening screening = new Screening(nextID(), room.getRoomID(), movie.getMovieID());
-        screening.setDataTime(LocalDateTime.of(date, time));
-        ManagerViewController.getScreening().add(screening);
+        screening.setDateTime(LocalDateTime.of(date, time));
+        aScreening.add(screening);
         onBack();
     }
 
@@ -98,7 +118,7 @@ public class AddScreeningController {
      */
     private int nextID() {
         int max = 0;
-        for (Screening screening : ManagerViewController.getScreenings()){
+        for (Screening screening : aScreening){
             if (screening.getScreeningId() > max) {
                 max = screening.getScreeningId();
             }
@@ -114,6 +134,36 @@ public class AddScreeningController {
         Alert alert = new Alert(Alert.AlertType.ERROR, pmessage);
         alert.setHeaderText(null);
         alert.showAndWait();
+    }
+
+    /**
+     * Displays a movie in the list as its title and runtime.
+     */
+    private static class MovieCell extends ListCell<Movie> {
+        @Override
+        protected void updateItem(Movie pMovie, boolean pEmpty) {
+            super.updateItem(pMovie, pEmpty);
+            if (pEmpty || pMovie == null) {
+                setText(null);
+            } else {
+                setText(pMovie.getTitle() + " (" + pMovie.getRuntime() + " min)");
+            }
+        }
+    }
+
+    /**
+     * Displays a room in the list as its name and capacity.
+     */
+    private static class RoomCell extends ListCell<ScreeningRoom> {
+        @Override
+        protected void updateItem(ScreeningRoom pRoom, boolean pEmpty) {
+            super.updateItem(pRoom, pEmpty);
+            if (pEmpty || pRoom == null) {
+                setText(null);
+            } else {
+                setText(pRoom.getRoomName() + " (" + pRoom.getCapacity() + " seats)");
+            }
+        }
     }
 
 }

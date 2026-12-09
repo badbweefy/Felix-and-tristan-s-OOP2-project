@@ -23,18 +23,18 @@
       <center>
          <VBox alignment="CENTER" spacing="15.0">
             <children>
-               <ListView prefHeight="200.0" prefWidth="200.0" />
+               <ListView fx:id="movieList" prefHeight="200.0" prefWidth="200.0" />
 
                <HBox alignment="CENTER" spacing="20.0">
                   <children>
                      <VBox alignment="CENTER" spacing="5.0">
                         <Label text="Movie Name" />
-                        <TextField prefWidth="109.0" />
+                        <TextField fx:id="movieNameField" prefWidth="109.0" />
                      </VBox>
 
                      <VBox alignment="CENTER" spacing="5.0">
                         <Label text="Runtime" />
-                        <TextField prefWidth="79.0" />
+                        <TextField fx:id="runtimeField" prefWidth="79.0" />
                      </VBox>
                   </children>
                </HBox>
@@ -47,15 +47,15 @@
             <children>
                <HBox alignment="CENTER" spacing="20.0">
                   <children>
-                     <Button mnemonicParsing="false" prefWidth="90.0" text="Add" />
+                     <Button fx:id="addButton" mnemonicParsing="false" onAction="#handleAdd" prefWidth="90.0" text="Add" />
 
-                     <Button mnemonicParsing="false" prefWidth="90.0" text="Edit" />
+                     <Button fx:id="editButton" mnemonicParsing="false" onAction="#handleEdit" prefWidth="90.0" text="Edit" />
 
-                     <Button prefWidth="90.0" text="Delete" />
+                     <Button fx:id="deleteButton" onAction="#handleDelete" prefWidth="90.0" text="Delete" />
                   </children>
                </HBox>
 
-               <Button mnemonicParsing="false" text="Back" />
+               <Button fx:id="backButton" mnemonicParsing="false" onAction="#handleBack" text="Back" />
             </children>
          </VBox>
       </bottom>

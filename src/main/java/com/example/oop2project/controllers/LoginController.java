@@ -227,6 +227,8 @@ public class LoginController {
     private void openManagerView(ActionEvent event) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("manager-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 400, 400);
+        ManagerController newManagerController = fxmlLoader.getController();
+
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         stage.setTitle("Client view");
         stage.setScene(scene);

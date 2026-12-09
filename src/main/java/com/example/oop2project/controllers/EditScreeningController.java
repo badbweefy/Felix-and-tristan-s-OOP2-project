@@ -20,7 +20,7 @@ import java.time.LocalTime;
 
 public class EditScreeningController {
     // again a place holder you can change the link to what ever is needed
-    private static final String MANAGER_VIEW = "/com/example/oop2project/manager-rooms-view.fxml"; // adjust if needed
+    private static final String MANAGER_VIEW = "/com/example/oop2project/manager-view.fxml"; // adjust if needed
 
     private Screening aScreening;
 
@@ -54,11 +54,11 @@ public class EditScreeningController {
      */
     @FXML
     public void initialize() {
-        screeningTimesListView.setItems(ManagerViewController.getTimeSlots());
-        ManagerViewController.fillMovieList(moviesListView);
-        ManagerViewController.fillRoomList(roomsListView);
+        screeningTimesListView.setItems(ManagerController.getTimeSlots());
+        ManagerController.fillMovieList(moviesListView);
+        ManagerController.fillRoomList(roomsListView);
 
-        aScreening = ManagerViewController.getSelectedScreening();
+        aScreening = ManagerController.getSelectedScreening();
         if (aScreening == null) {
             saveButton.setDisable(true);
             showError("No screening selected. Go back and pick one to edit.");
@@ -70,8 +70,8 @@ public class EditScreeningController {
             datePicker.setValue(aScreening.getDateTime().toLocalDate());
             screeningTimesListView.getSelectionModel().select(aScreening.getDateTime().toLocalTime());
         }
-        moviesListView.getSelectionModel().select(ManagerViewController.findMovie(aScreening.getMovieId()));
-        roomsListView.getSelectionModel().select(ManagerViewController.findRoom(aScreening.getRoomId()));
+        moviesListView.getSelectionModel().select(ManagerController.findMovie(aScreening.getMovieId()));
+        roomsListView.getSelectionModel().select(ManagerController.findRoom(aScreening.getRoomId()));
     }
 
     /**
@@ -92,8 +92,8 @@ public class EditScreeningController {
         //author notes save the data and updated view
         Screening updated = new Screening(aScreening.getScreeningId(), room.getRoomID(), movie.getMovieID());
         updated.setDateTime(LocalDateTime.of(date, time));
-        int index = ManagerViewController.getScreenings().indexOf(aScreening);
-        ManagerViewController.getScreenings().set(index, updated);
+        int index = ManagerController.getScreenings().indexOf(aScreening);
+        ManagerController.getScreenings().set(index, updated);
         onBack();
     }
 
